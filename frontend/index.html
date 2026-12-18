@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Perbandingan Algoritma Iteratif vs Rekursif: Menghitung Jumlah Susunan Jadwal Round-Robin (Faktorial)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js" defer></script>
+</head>
+<body>
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a href="#beranda" class="logo-link" aria-label="Beranda Faktorial Round-Robin">
+        <span class="logo-title">Faktorial</span>
+        <span class="logo-subtitle">Round-Robin</span>
+      </a>
+      <nav class="nav-menu" aria-label="Navigasi halaman">
+        <a href="#algoritma" class="nav-link">Algoritma</a>
+        <a href="#percobaan" class="nav-link">Percobaan</a>
+        <a href="#tabel" class="nav-link">Tabel</a>
+        <a href="#grafik" class="nav-link">Grafik</a>
+        <a href="#tentang" class="nav-link">Tentang</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="beranda">
+    <section class="hero-section">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <span class="pill pill-cream">✦ Analisis Kompleksitas Algoritma ✦</span>
+          <p class="hero-task-title">Perbandingan Algoritma Iteratif vs Rekursif: Menghitung Jumlah Susunan Jadwal Round-Robin (Faktorial)</p>
+          <h1 class="hero-heading">Berapa banyak <em>susunan jadwal</em> yang mungkin?</h1>
+          <p class="hero-desc">
+            Pada turnamen round-robin dengan <strong>n</strong> tim, terdapat <strong>n(n &minus; 1) / 2</strong> pertandingan dan
+            <strong>n!</strong> (faktorial) kemungkinan urutan susunan jadwal. Studi kasus ini membandingkan kinerja algoritma
+            iteratif dan rekursif menggunakan skala klub dari dataset FIFA 17 hingga FIFA 23.
+          </p>
+          <div class="hero-actions">
+            <a href="#percobaan" class="btn btn-primary">✦ Mulai percobaan</a>
+            <a href="#algoritma" class="btn btn-secondary">Lihat algoritma</a>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="oval-frame" aria-label="Contoh perhitungan 20 faktorial untuk satu liga">
+            <span class="oval-kicker">✦ Contoh Skala Liga ✦</span>
+            <p class="oval-formula">20!</p>
+            <p class="oval-value">2.432.902.008.176.640.000</p>
+            <p class="oval-caption">20 tim satu liga &middot; 190 pertandingan</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="scallop scallop-pink-to-cream" aria-hidden="true"></div>
+
+    <section class="stats-section" aria-label="Ringkasan data penelitian">
+      <div class="container stats-grid" id="stats-strip">
+        <article class="stat-card">
+          <p class="stat-number" id="stat-klub">926</p>
+          <p class="stat-label">klub unik (FIFA 23)</p>
+        </article>
+        <article class="stat-card">
+          <p class="stat-number" id="stat-edisi">7</p>
+          <p class="stat-label">edisi FIFA 17&ndash;23</p>
+        </article>
+        <article class="stat-card">
+          <p class="stat-number" id="stat-maks">5000</p>
+          <p class="stat-label">input maksimum</p>
+        </article>
+        <article class="stat-card">
+          <p class="stat-number">O(n)</p>
+          <p class="stat-label">kelas kompleksitas</p>
+        </article>
+      </div>
+    </section>
+
+    <div class="scallop scallop-cream-to-sage" aria-hidden="true"></div>
+
+    <section id="algoritma" class="algo-section">
+      <div class="container">
+        <div class="section-header">
+          <span class="pill pill-cream">✦ Implementasi Kode ✦</span>
+          <h2 class="section-title">Dua cara menghitung <em>n!</em></h2>
+          <p class="section-subtitle">
+            Keduanya menggunakan tipe data <code>BigInt</code> agar hasil faktorial raksasa tetap akurat tanpa pembulatan.
+          </p>
+        </div>
+
+        <div class="algo-grid">
+          <article class="card card-cream algo-card">
+            <div class="algo-card-top">
+              <span class="pill pill-sage">Pendekatan Perulangan</span>
+              <span class="complexity-badge">T(n) = &Theta;(n) &middot; Ruang O(1)</span>
+            </div>
+            <h3 class="card-heading">Algoritma Iteratif</h3>
+            <p class="card-text">
+              Mengalikan bilangan secara berurutan dari 2 hingga <em>n</em> di dalam satu loop <code>for</code>.
+              Bebas dari overhead pemanggilan fungsi dan aman dari risiko <em>stack overflow</em>.
+            </p>
+            <pre class="pseudocode" aria-label="Pseudocode algoritma iteratif"><code>fungsi faktorialIteratif(n):
+  hasil &larr; 1n
+  untuk i dari 2 sampai n:
+    hasil &larr; hasil &times; BigInt(i)
+  kembalikan hasil</code></pre>
+          </article>
+
+          <article class="card card-cream algo-card">
+            <div class="algo-card-top">
+              <span class="pill pill-pink">Pendekatan Rekursi</span>
+              <span class="complexity-badge">T(n) = T(n&minus;1) + c &middot; Ruang O(n)</span>
+            </div>
+            <h3 class="card-heading">Algoritma Rekursif</h3>
+            <p class="card-text">
+              Menerjemahkan definisi matematis <em>n! = n &times; (n &minus; 1)!</em> secara langsung.
+              Setiap pemanggilan menambah frame pada <em>call stack</em> dan dibungkus <code>try/catch RangeError</code>.
+            </p>
+            <pre class="pseudocode" aria-label="Pseudocode algoritma rekursif"><code>fungsi faktorialRekursif(n):
+  jika n &le; 1:
+    kembalikan 1n
+  kembalikan BigInt(n) &times; faktorialRekursif(n &minus; 1)</code></pre>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <div class="scallop scallop-sage-to-cream" aria-hidden="true"></div>
+
+    <section id="percobaan" class="experiment-section">
+      <div class="container">
+        <div class="section-header">
+          <span class="pill pill-pink">✦ Laboratorium Interaktif ✦</span>
+          <h2 class="section-title">Atur <em>percobaan</em></h2>
+          <p class="section-subtitle">
+            Pilih sumber data: baca hasil pengukuran edisi FIFA 17&ndash;23 yang tersimpan atau ukur langsung di peramban Anda.
+          </p>
+        </div>
+
+        <div class="mode-tabs" role="tablist" aria-label="Mode percobaan">
+          <button type="button" role="tab" id="tab-mode-a" class="mode-tab active" aria-selected="true" aria-controls="panel-mode-a">
+            ✦ Data Hasil Pengukuran (FIFA 17&ndash;23)
+          </button>
+          <button type="button" role="tab" id="tab-mode-b" class="mode-tab" aria-selected="false" aria-controls="panel-mode-b">
+            ✦ Ukur Langsung di Browser
+          </button>
+        </div>
+
+        <div class="experiment-grid">
+          <div class="card card-pink control-card">
+            <h3 class="control-heading">1. Pilih Algoritma</h3>
+            <div class="radio-pill-group" role="radiogroup" aria-label="Pilihan algoritma">
+              <label class="radio-pill">
+                <input type="radio" name="algoritma" value="iteratif" />
+                <span>Iteratif</span>
+              </label>
+              <label class="radio-pill">
+                <input type="radio" name="algoritma" value="rekursif" />
+                <span>Rekursif</span>
+              </label>
+              <label class="radio-pill">
+                <input type="radio" name="algoritma" value="keduanya" checked />
+                <span>Keduanya (bandingkan)</span>
+              </label>
+            </div>
+
+            <div id="kontrol-kiri-a" class="control-subgroup">
+              <h3 class="control-heading">2. Pilih Edisi FIFA</h3>
+              <div class="edition-pill-group" id="edisi-pills" role="radiogroup" aria-label="Pilih edisi FIFA">
+              </div>
+              <p class="helper-text" id="info-klub-edisi">
+                Edisi aktif: FIFA 23 (926 klub unik pada dataset).
+              </p>
+            </div>
+
+            <div id="kontrol-kiri-b" class="control-subgroup hidden">
+              <h3 class="control-heading">2. Pengaturan Pengukuran</h3>
+              <label for="input-repetisi" class="input-label">
+                Jumlah repetisi per ukuran (kosongkan untuk adaptif):
+              </label>
+              <input
+                type="number"
+                id="input-repetisi"
+                class="text-input"
+                min="1"
+                max="10000"
+                placeholder="Otomatis: 1000 / 100 / 20 / 5"
+              />
+              <p class="helper-text">
+                Aturan baku: 3 kali pemanasan (dibuang), urutan iteratif/rekursif digilir per ukuran, serta menggunakan
+                <code>performance.now()</code>. Catatan: hasil bergantung pada perangkat dan peramban.
+              </p>
+            </div>
+          </div>
+
+          <div class="card card-sage control-card">
+            <div id="panel-mode-a" role="tabpanel" aria-labelledby="tab-mode-a">
+              <h3 class="control-heading">3. Pilih Ukuran Masukan (n)</h3>
+              <div class="quick-actions">
+                <button type="button" class="btn-chip" id="btn-a-semua">Pilih semua</button>
+                <button type="button" class="btn-chip" id="btn-a-liga">Skala liga (n &le; 30)</button>
+                <button type="button" class="btn-chip" id="btn-a-dataset">Skala dataset (n &ge; 50)</button>
+                <button type="button" class="btn-chip btn-chip-accent" id="btn-a-klub">n = jumlah klub edisi ini</button>
+              </div>
+              <div class="n-checkbox-grid" id="n-checkbox-grid" aria-label="Daftar 18 ukuran n">
+              </div>
+              <div class="run-bar">
+                <button type="button" class="btn btn-primary btn-full" id="btn-tampilkan-a">
+                  ✦ Tampilkan Data &amp; Grafik
+                </button>
+              </div>
+            </div>
+
+            <div id="panel-mode-b" class="hidden" role="tabpanel" aria-labelledby="tab-mode-b">
+              <h3 class="control-heading">3. Tentukan Daftar Ukuran (n)</h3>
+              <label for="input-daftar-n" class="input-label">
+                Masukkan bilangan bulat positif (maks 5000), pisahkan dengan koma:
+              </label>
+              <input
+                type="text"
+                id="input-daftar-n"
+                class="text-input"
+                value="1, 10, 20, 50, 100, 200, 500, 1000, 2000, 3000, 4000, 5000"
+                placeholder="Contoh: 1, 10, 20, 50, 100, 500"
+              />
+              <div class="quick-actions">
+                <button type="button" class="btn-chip" id="btn-b-default">Ukuran default benchmark</button>
+                <button type="button" class="btn-chip" id="btn-b-liga20">Liga 20</button>
+                <button type="button" class="btn-chip" id="btn-b-ucl32">UCL 32</button>
+                <button type="button" class="btn-chip" id="btn-b-fifa23">Klub FIFA 23 (926)</button>
+              </div>
+
+              <div class="run-bar">
+                <button type="button" class="btn btn-primary btn-full" id="btn-jalankan-b">
+                  ✦ Jalankan &amp; ukur
+                </button>
+                <button type="button" class="btn btn-secondary hidden" id="btn-batal-b">
+                  Batalkan
+                </button>
+              </div>
+
+              <div id="progress-wrapper" class="progress-wrapper hidden" aria-live="polite">
+                <div class="progress-track">
+                  <div class="progress-fill" id="progress-fill"></div>
+                </div>
+                <p class="progress-text" id="progress-text">Menyiapkan pengukuran...</p>
+              </div>
+            </div>
+
+            <div id="pesan-status" class="status-banner hidden" role="alert"></div>
+          </div>
+        </div>
+
+        <div id="detail-faktorial-kecil" class="card card-cream small-factorial-card hidden" aria-live="polite">
+          <div class="small-factorial-header">
+            <span class="pill pill-sage">✦ Nilai Faktorial Lengkap (n &le; 30) ✦</span>
+            <p class="helper-text" id="small-factorial-subtitle"></p>
+          </div>
+          <div id="small-factorial-list" class="small-factorial-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="scallop scallop-cream-to-pink" aria-hidden="true"></div>
+
+    <section class="results-section">
+      <div class="container">
+        <div class="section-header">
+          <span class="pill pill-cream">✦ Evaluasi Empiris ✦</span>
+          <h2 class="section-title">Hasil <em>running time</em></h2>
+          <p class="section-subtitle" id="results-subtitle">
+            Menampilkan data pengukuran FIFA 23 (926 klub) untuk algoritma Iteratif dan Rekursif.
+          </p>
+        </div>
+
+        <div class="summary-strip" id="summary-strip">
+          <div class="summary-pill-box">
+            <span class="summary-label">Kemiringan Log-Log (Iteratif):</span>
+            <strong id="slope-iteratif">-</strong>
+          </div>
+          <div class="summary-pill-box">
+            <span class="summary-label">Kemiringan Log-Log (Rekursif):</span>
+            <strong id="slope-rekursif">-</strong>
+          </div>
+          <div class="summary-pill-box" id="device-note-box">
+            <span class="summary-label">Sumber:</span>
+            <strong id="sumber-aktif">Dataset Pengukuran FIFA 23</strong>
+          </div>
+        </div>
+
+        <div class="results-grid">
+          <div id="tabel" class="card card-cream result-card">
+            <div class="result-card-header">
+              <h3 class="card-heading">Tabel Perbandingan</h3>
+              <button type="button" class="btn btn-secondary btn-sm" id="btn-unduh-csv">
+                Unduh CSV
+              </button>
+            </div>
+            <div class="table-scroll" tabindex="0" aria-label="Tabel hasil perbandingan running time">
+              <table class="data-table" id="tabel-hasil">
+                <thead id="tabel-head">
+                  <tr>
+                    <th>n</th>
+                    <th>Iteratif (ms)</th>
+                    <th>Rekursif (ms)</th>
+                    <th>Selisih (ms)</th>
+                    <th>Rasio (Rek/Iter)</th>
+                    <th>Digit n!</th>
+                    <th>Pertandingan</th>
+                  </tr>
+                </thead>
+                <tbody id="tabel-body">
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div id="grafik" class="card card-cream result-card">
+            <div class="result-card-header">
+              <h3 class="card-heading">Grafik Running Time</h3>
+              <div class="chart-controls">
+                <div class="scale-toggle" role="group" aria-label="Skala sumbu Y">
+                  <button type="button" class="btn-chip active" id="btn-skala-linear">Linear</button>
+                  <button type="button" class="btn-chip" id="btn-skala-log">Logaritmik</button>
+                </div>
+                <button type="button" class="btn btn-secondary btn-sm" id="btn-unduh-png">
+                  Unduh grafik PNG
+                </button>
+              </div>
+            </div>
+
+            <div id="compare-chart-toggle" class="compare-chart-toggle hidden">
+              <span class="helper-text">Tampilkan garis semua edisi untuk:</span>
+              <button type="button" class="btn-chip active" data-compare-algo="iteratif">Iteratif</button>
+              <button type="button" class="btn-chip" data-compare-algo="rekursif">Rekursif</button>
+            </div>
+
+            <div class="chart-container">
+              <canvas id="grafik-waktu"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="scallop scallop-pink-to-sage" aria-hidden="true"></div>
+
+    <section id="tentang" class="education-section">
+      <div class="container">
+        <div class="section-header">
+          <span class="pill pill-cream">✦ Landasan Teori ✦</span>
+          <h2 class="section-title">Memahami <em>kompleksitas</em> algoritma</h2>
+          <p class="section-subtitle">
+            Ringkasan analisis teoretis dan alasan perbedaan perilaku kurva waktu nyata pada perhitungan faktorial berbasis BigInt.
+          </p>
+        </div>
+
+        <div class="edu-grid">
+          <article class="card card-cream edu-card">
+            <span class="pill pill-sage">✦ Kompleksitas Waktu ✦</span>
+            <h3 class="card-heading">T(n) = T(n &minus; 1) + c &rarr; &Theta;(n)</h3>
+            <p class="card-text">
+              Baik algoritma iteratif maupun rekursif melakukan tepat <strong>n &minus; 1</strong> operasi perkalian utama.
+              Karena jumlah langkah hanya bergantung pada nilai <em>n</em> (tanpa percabangan berdasarkan isi data),
+              <strong>best case, average case, dan worst case</strong> ketiganya identik yaitu <strong>&Theta;(n)</strong> dalam jumlah perkalian.
+            </p>
+          </article>
+
+          <article class="card card-cream edu-card">
+            <span class="pill pill-pink">✦ Kompleksitas Ruang ✦</span>
+            <h3 class="card-heading">Iteratif O(1) vs Rekursif O(n)</h3>
+            <p class="card-text">
+              Di luar memori penyimpanan bilangan hasil <code>BigInt</code>, algoritma iteratif hanya memakai ruang tambahan konstan
+              <strong>O(1)</strong> untuk variabel pencacah. Sebaliknya, algoritma rekursif menumpuk <em>n</em> buah activation frame
+              pada <em>call stack</em> sehingga membutuhkan ruang <strong>O(n)</strong> dan berisiko memicu <em>Stack Overflow</em>.
+            </p>
+          </article>
+
+          <article class="card card-cream edu-card">
+            <span class="pill pill-sage">✦ Perilaku BigInt ✦</span>
+            <h3 class="card-heading">Mengapa Kurva Lebih Curam dari Linear?</h3>
+            <p class="card-text">
+              Berdasarkan rumus Stirling, jumlah digit <em>n!</em> tumbuh sebesar &Theta;(n log n). Akibatnya, satu operasi perkalian
+              <code>BigInt</code> tidak lagi berbiaya O(1), melainkan membesar seiring panjang bit bilangan. Itulah sebabnya pada skala
+              <em>log-log</em> kurva waktu nyata menunjukkan kemiringan sekitar <strong id="edu-slope-value">1,5&ndash;1,7</strong>, bukan 1,0.
+            </p>
+          </article>
+
+          <article class="card card-cream edu-card">
+            <span class="pill pill-pink">✦ Pemilihan Algoritma ✦</span>
+            <h3 class="card-heading">Kapan Memilih Iteratif atau Rekursif?</h3>
+            <p class="card-text">
+              <strong>Iteratif</strong> unggul untuk produksi dan masukan besar karena tidak memiliki overhead pemanggilan fungsi serta bebas
+              <em>stack overflow</em>. <strong>Rekursif</strong> berguna untuk kejelasan konseptual karena mengikuti definisi matematis
+              <em>n! = n &times; (n &minus; 1)!</em> secara langsung, namun dibatasi kedalaman stack peramban/mesin eksekusi.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <p class="logo-title">Faktorial Round-Robin</p>
+        <p class="footer-meta">Tugas Besar Analisis Kompleksitas Algoritma &middot; Semester Ganjil 2026/2027</p>
+      </div>
+      <div class="footer-credits">
+        <p><strong>Kelompok:</strong> 2</p>
+        <p><strong>Anggota:</strong> Laluna Afril Diasyifa (109082500009) &middot; Amanda Septiana Salsabila (109082500145) &middot; Annisa Berliana Nindya Syah Putri (109082500166)</p>
+        <p class="footer-source">Sumber skala dataset: FIFA / Football Players Stats Dataset (Kaggle)</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="algorithms.js"></script>
+  <script src="benchmark.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
